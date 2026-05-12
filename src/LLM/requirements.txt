@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+requests
+langchain
+langchain-core
+langchain-groq
+langgraph
+playwright
