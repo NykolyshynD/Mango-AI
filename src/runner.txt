@@ -1,0 +1,7 @@
+
+For start:
+cd src
+docker compose up -d
+
+For stop:
+docker compose down
