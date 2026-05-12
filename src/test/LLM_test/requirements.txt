@@ -1,0 +1,11 @@
+pytest
+pytest-mock
+httpx
+fastapi
+uvicorn
+langchain-groq
+python-dotenv
+langgraph
+langchain
+langchain-core
+playwright
