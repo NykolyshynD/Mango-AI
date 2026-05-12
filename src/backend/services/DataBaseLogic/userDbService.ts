@@ -23,29 +23,28 @@ export class UserDbService {
     }
 
     async findByEmailAndPassword(email: string, password: string) {
-        try {
-          const user = await prisma.user.findFirst({
-            where: {
-              email
-            }
-          });
+      try {
+        const user = await prisma.user.findFirst({
+          where: {
+            email,
+          },
+        });
 
-          if (!user) {
-            throw new Error("User not found");
-          }
-
-          const isMatch = await bcrypt.compare(password, user.password);
-
-          if (!isMatch) {
-            throw new Error("Invalid password");
-          }
-
-          return user;
-
-        } catch (error) {
-          console.error(error);
-          throw new Error("Failed to find user");
+        if (!user) {
+          return null;
         }
+
+        const isMatch = await bcrypt.compare(password, user.password);
+
+        if (!isMatch) {
+          return null;
+        }
+
+        return user;
+      } catch (error) {
+        console.error(error);
+        throw new Error("Failed to find user");
+      }
     }
 
     async findById(id: string) {
