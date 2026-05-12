@@ -8,16 +8,4 @@ declare global {
     }
   }
 }
-
-// import { AuthUser } from "../models/entities.ts";
-
-// declare global {
-//   namespace Express {
-//     interface Request {
-//       user?: AuthUser;
-//       file?: Express.Multer.File;
-//     }
-//   }
-// }
-
 export {}
